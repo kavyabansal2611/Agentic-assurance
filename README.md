@@ -23,6 +23,8 @@ Some important questions arise:
 - Is an infrastructure modification safe and authorized?
 - Does an AI agent have permission to perform a particular action?
 - Does the actual execution match what was approved?
+- Is the proposed vulnerability actually real?
+- Are there proper security checks and architectural checks? 
 
 ProofGate aims to address these problems through independent, evidence-driven security assurance.
 
@@ -37,12 +39,14 @@ ProofGate consists of five interconnected assurance workflows.
 **Objective:** Verify whether vulnerabilities reported by AI agents are genuine and reproducible.
 
 Workflow:
+Part1:
 1. Ingest vulnerability reports from AI agents.
 2. Normalize findings into a standardized format.
 3. Verify target authorization and scope.
 4. Independently discover and verify reported endpoints.
-5. Validate vulnerabilities through static and dynamic testing.
-6. Collect reproducible evidence.
+Part2:
+5. Validate vulnerabilities through static and dynamic testing in sandboxed or isolated environment
+6. Collect evidence.
 7. Evaluate vulnerability validity and demonstrated impact.
 8. Generate a finding verdict.
 
@@ -53,9 +57,11 @@ Workflow:
 **Objective:** Verify whether AI-generated code modifications resolve security issues without introducing new vulnerabilities.
 
 Workflow:
+Part1:
 1. Ingest proposed code changes and Git diffs.
 2. Identify modified files, functions, and dependencies.
 3. Perform static code and security analysis.
 4. Evaluate the security impact of modifications.
+Part2:
 5. Apply the proposed patch in an isolated environment.
 6. Test whether the original vulnerability is resolved
